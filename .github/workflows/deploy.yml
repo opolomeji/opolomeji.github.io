@@ -1,0 +1,125 @@
+name: Deploy to GitHub Pages
+
+# Builds the site and publishes it to this repository's GitHub Pages site.
+# The base path is worked out from the repository name:
+#   <owner>/<owner>.github.io  -> https://<owner>.github.io/
+#   <owner>/<anything-else>    -> https://<owner>.github.io/<anything-else>/
+#
+# Optional second domain (e.g. publish to both opolomeji.github.io and
+# twobrains.github.io): set these in Settings > Secrets and variables > Actions
+#   Variable MIRROR_REPO          e.g. twobrains/twobrains.github.io
+#   Secret   MIRROR_DEPLOY_TOKEN  fine-grained token with Contents: read & write
+#                                 on MIRROR_REPO
+# The mirror gets the same site on its gh-pages branch, with a canonical link
+# pointing back to the primary domain.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      site_url: ${{ steps.paths.outputs.site_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - id: paths
+        name: Work out base path and URL
+        run: |
+          owner="${GITHUB_REPOSITORY_OWNER,,}"
+          repo="${GITHUB_REPOSITORY#*/}"
+          if [ "${repo,,}" = "${owner}.github.io" ]; then
+            echo "base_path=/" >> "$GITHUB_OUTPUT"
+            echo "site_url=https://${owner}.github.io" >> "$GITHUB_OUTPUT"
+          else
+            echo "base_path=/${repo}/" >> "$GITHUB_OUTPUT"
+            echo "site_url=https://${owner}.github.io/${repo}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build
+        run: npm run build
+        env:
+          BASE_PATH: ${{ steps.paths.outputs.base_path }}
+          SITE_URL: ${{ steps.paths.outputs.site_url }}
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+  mirror:
+    needs: build
+    if: ${{ vars.MIRROR_REPO != '' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - id: paths
+        name: Work out mirror URL
+        run: |
+          owner="${MIRROR_REPO%%/*}"; owner="${owner,,}"
+          repo="${MIRROR_REPO#*/}"
+          if [ "${repo,,}" = "${owner}.github.io" ]; then
+            echo "base_path=/" >> "$GITHUB_OUTPUT"
+            echo "site_url=https://${owner}.github.io" >> "$GITHUB_OUTPUT"
+          else
+            echo "base_path=/${repo}/" >> "$GITHUB_OUTPUT"
+            echo "site_url=https://${owner}.github.io/${repo}" >> "$GITHUB_OUTPUT"
+          fi
+        env:
+          MIRROR_REPO: ${{ vars.MIRROR_REPO }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build for mirror
+        run: npm run build
+        env:
+          BASE_PATH: ${{ steps.paths.outputs.base_path }}
+          SITE_URL: ${{ steps.paths.outputs.site_url }}
+          CANONICAL_URL: ${{ needs.build.outputs.site_url }}
+
+      - name: Push to mirror repository
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          personal_token: ${{ secrets.MIRROR_DEPLOY_TOKEN }}
+          external_repository: ${{ vars.MIRROR_REPO }}
+          publish_branch: gh-pages
+          publish_dir: dist
+          force_orphan: true

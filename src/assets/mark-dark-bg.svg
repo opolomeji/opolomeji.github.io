@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="422" height="399" viewBox="45 61 422 399"><g>
+  <defs>
+    <mask id="mmA" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+      <rect width="512" height="512" fill="#fff"/>
+      <g clip-path="url(#mct)"><circle cx="316" cy="212" r="110" fill="none" stroke="#000" stroke-width="90" /></g>
+    </mask>
+    <mask id="mmB" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+      <rect width="512" height="512" fill="#fff"/>
+      <g clip-path="url(#mcb)"><circle cx="196" cy="212" r="110" fill="none" stroke="#000" stroke-width="90" /></g>
+    </mask>
+    <clipPath id="mct"><rect x="0" y="0" width="512" height="212"/></clipPath>
+    <clipPath id="mcb"><rect x="0" y="212" width="512" height="300"/></clipPath>
+  </defs>
+  <g mask="url(#mmA)"><circle cx="196" cy="212" r="110" fill="none" stroke="#FF7A3D" stroke-width="58" /></g>
+  <g mask="url(#mmB)"><circle cx="316" cy="212" r="110" fill="none" stroke="#22C3B0" stroke-width="58" /></g>
+  <circle cx="256" cy="412" r="36" fill="#FFF6EC"/>
+</g></svg>

@@ -1,0 +1,33 @@
+import react from '@vitejs/plugin-react'
+import { defineConfig } from 'vite'
+
+// Deployment settings, all optional (see README "Deploying to GitHub Pages"):
+//   BASE_PATH      Path the site is served from. '/' for <name>.github.io,
+//                  '/<repo>/' for a project page like <user>.github.io/<repo>/.
+//   SITE_URL       Public URL of this build, e.g. https://opolomeji.github.io.
+//                  Used to make the Open Graph image URL absolute.
+//   CANONICAL_URL  Preferred URL when the same site is published on more than
+//                  one domain. Defaults to SITE_URL.
+const base = process.env.BASE_PATH || '/'
+const siteUrl = (process.env.SITE_URL || '').replace(/\/+$/, '')
+const canonicalUrl = (process.env.CANONICAL_URL || siteUrl).replace(/\/+$/, '')
+
+function siteMeta() {
+  return {
+    name: 'site-meta',
+    transformIndexHtml(html) {
+      const prefix = siteUrl ? `${siteUrl}/` : base
+      html = html.replaceAll('%OG_IMAGE%', `${prefix}brand/og-image-1200x630.png`)
+      const canonical = canonicalUrl
+        ? `<link rel="canonical" href="${canonicalUrl}/" />\n    <meta property="og:url" content="${canonicalUrl}/" />`
+        : ''
+      return html.replace('<!--%CANONICAL%-->', canonical)
+    },
+  }
+}
+
+// https://vite.dev/config/
+export default defineConfig({
+  base,
+  plugins: [react(), siteMeta()],
+})
