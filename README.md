@@ -53,6 +53,35 @@ Set up the primary domain as above (for example `opolomeji/opolomeji.github.io`)
 
 The copy on the second domain carries a `<link rel="canonical">` pointing at the primary domain, so search engines don't treat it as a duplicate.
 
+### Custom domain (opolomeji.dev)
+
+The live site is `Artesian-Lab/opolomeji`, served at `https://artesian-lab.github.io/opolomeji/` until a custom domain is set. The workflow reads the domain from the Pages settings, so no code change is needed.
+
+1. Register `opolomeji.dev`. `.dev` domains are HTTPS-only, which GitHub Pages handles.
+2. Optional but recommended: verify the domain for the `Artesian-Lab` organization under **Organization settings → Pages → Add a domain**. This stops other accounts from claiming it. It asks you to add a TXT record.
+3. At your DNS provider, add these records:
+
+   | Type | Name | Value |
+   |---|---|---|
+   | A | `@` | `185.199.108.153` |
+   | A | `@` | `185.199.109.153` |
+   | A | `@` | `185.199.110.153` |
+   | A | `@` | `185.199.111.153` |
+   | AAAA | `@` | `2606:50c0:8000::153` |
+   | AAAA | `@` | `2606:50c0:8001::153` |
+   | AAAA | `@` | `2606:50c0:8002::153` |
+   | AAAA | `@` | `2606:50c0:8003::153` |
+   | CNAME | `www` | `artesian-lab.github.io` |
+
+4. Once `dig +short opolomeji.dev` returns the addresses above, attach the domain and redeploy:
+   ```bash
+   gh api -X PUT repos/Artesian-Lab/opolomeji/pages -f cname=opolomeji.dev
+   gh workflow run deploy.yml -R Artesian-Lab/opolomeji
+   ```
+   Then tick **Enforce HTTPS** under **Settings → Pages** when the certificate is ready (it can take up to an hour).
+
+Set the custom domain only after DNS points at GitHub. Otherwise `artesian-lab.github.io/opolomeji/` redirects to a domain that doesn't resolve yet.
+
 ### Building by hand
 
 ```bash

@@ -1,7 +1,8 @@
 name: Deploy to GitHub Pages
 
 # Builds the site and publishes it to this repository's GitHub Pages site.
-# The base path is worked out from the repository name:
+# The base path and URL come from the repository's Pages settings:
+#   custom domain set          -> https://<domain>/
 #   <owner>/<owner>.github.io  -> https://<owner>.github.io/
 #   <owner>/<anything-else>    -> https://<owner>.github.io/<anything-else>/
 #
@@ -35,19 +36,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - id: paths
-        name: Work out base path and URL
-        run: |
-          owner="${GITHUB_REPOSITORY_OWNER,,}"
-          repo="${GITHUB_REPOSITORY#*/}"
-          if [ "${repo,,}" = "${owner}.github.io" ]; then
-            echo "base_path=/" >> "$GITHUB_OUTPUT"
-            echo "site_url=https://${owner}.github.io" >> "$GITHUB_OUTPUT"
-          else
-            echo "base_path=/${repo}/" >> "$GITHUB_OUTPUT"
-            echo "site_url=https://${owner}.github.io/${repo}" >> "$GITHUB_OUTPUT"
-          fi
-
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -55,13 +43,25 @@ jobs:
 
       - run: npm ci
 
+      # Reads this repo's Pages settings, so the build follows the custom
+      # domain once one is set (Settings > Pages > Custom domain).
+      - id: pages
+        uses: actions/configure-pages@v5
+
+      - id: paths
+        name: Work out base path and URL
+        run: |
+          echo "base_path=${BASE_PATH%/}/" >> "$GITHUB_OUTPUT"
+          echo "site_url=${BASE_URL%/}" >> "$GITHUB_OUTPUT"
+        env:
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          BASE_URL: ${{ steps.pages.outputs.base_url }}
+
       - name: Build
         run: npm run build
         env:
           BASE_PATH: ${{ steps.paths.outputs.base_path }}
           SITE_URL: ${{ steps.paths.outputs.site_url }}
-
-      - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v3
         with:
