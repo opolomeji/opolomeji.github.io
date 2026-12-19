@@ -37,4 +37,4 @@ export const downloads = [
   },
 ];
 
-export const cliInstall = 'curl -fsSL https://opolomeji.dev/install.sh | sh';
+export const cliInstall = 'curl -fsSL https://opolomeji.github.io/install.sh | sh';
