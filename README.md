@@ -18,15 +18,15 @@ npm run build    # production build in dist/
 
 ## Releases
 
-Releases are built by the **Release** workflow in the private source repo, [Artesian-Lab/alcatrace-ide](https://github.com/Artesian-Lab/alcatrace-ide) (`.github/workflows/release.yml`). Pushing a tag like `v0.1.0` there builds `golem-ide` and publishes these files to the public repo [opolomeji/opolomeji](https://github.com/opolomeji/opolomeji/releases):
+Releases are built by the **Release** workflow in the private source repo, [Artesian-Lab/alcatrace-ide](https://github.com/Artesian-Lab/alcatrace-ide) (`.github/workflows/release.yml`). Pushing a tag like `v0.1.0` there builds `golem-ide`, ships it as the program `opolo-meji`, and publishes these files to the public repo [opolomeji/opolomeji](https://github.com/opolomeji/opolomeji/releases):
 
 | File | Contents | Used by |
 |---|---|---|
 | `opolomeji-macos-arm64.tar.gz`, `opolomeji-macos-x64.tar.gz` | `Ọpọlọ Méjì.app` | install.sh, macOS links |
-| `opolomeji-linux-x64.tar.gz`, `opolomeji-linux-arm64.tar.gz` | `golem-ide` | install.sh, Linux links |
-| `OpoloMeji-win-x64.zip` | `golem-ide.exe` | Windows link |
+| `opolomeji-linux-x64.tar.gz`, `opolomeji-linux-arm64.tar.gz` | `opolo-meji` | install.sh, Linux links |
+| `OpoloMeji-win-x64.zip` | `opolo-meji.exe` | Windows link |
 
-Each file has a matching `.sha256`, which install.sh checks. On macOS, install.sh copies the app to `/Applications` and adds a `golem-ide` command that opens it. If you rename a file, change it in the workflow, `src/config.js` and `public/install.sh` together.
+Each file has a matching `.sha256`, which install.sh checks. On macOS, install.sh copies the app to `/Applications` and adds an `opolo-meji` command that opens it. On Linux, `opolo-meji` is installed to `~/.local/bin`. If you rename a file, change it in the workflow, `src/config.js` and `public/install.sh` together.
 
 Update `release.version` and `release.date` in `src/config.js` when you cut a release.
 
