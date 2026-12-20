@@ -12,13 +12,13 @@ export default function Hero() {
       <div className="wrap">
         <p className="eyebrow">Two brains, one codebase</p>
         <h1>
-          The code editor built{' '}
+          You and your <span className="osan">AI</span>,{' '}
           <br className="desk" />
-          for <span className="osan">pairing</span> with <span className="omi">your assistant</span>.
+          coding as <span className="omi">one team</span>.
         </h1>
         <p className="lede">
-          Ọpọlọ Méjì puts two minds on one problem. One half writes the code, the other checks it, and
-          both see the same files, the same history and the same goal. Fast, quiet, and out of your way.
+          Ọpọlọ Méjì means “two brains”: yours and your AI’s. It writes, checks and explains the code
+          while you stay in charge, in an editor that opens instantly and never gets in your way.
         </p>
 
         <div className="cta">
