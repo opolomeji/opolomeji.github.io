@@ -35,7 +35,7 @@ const features = [
   {
     title: 'Second Brain, your task tracker',
     Icon: SecondBrainIcon,
-    body: 'Suggests the next five tasks for your repository, each linked to its file and line. The editor finds them without AI, from git, editor errors, untested changes and TODO comments. Connect an AI and it picks the top three when you open a file, change a task or come back.',
+    body: 'Never wonder what to do next. Second Brain reads your project and lines up your next five tasks: conflicts to fix, changes to commit, errors, untested code and forgotten TODOs. One click opens the right file. Add AI and it tells you which three matter most.',
   },
   {
     title: 'Light and fast, built in Rust',
