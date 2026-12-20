@@ -35,7 +35,7 @@ const features = [
   {
     title: 'Second Brain, your task tracker',
     Icon: SecondBrainIcon,
-    body: 'The Second Brain pane suggests the next five tasks for your repository, each linked to its file and line. The editor finds them itself, without AI: while the pane is open it checks git every few seconds for conflicts, commits to pull or push and changes to commit, and looks for editor errors, untested changes and TODO comments. Tick “Let AI pick my next tasks” and your AI picks the top three, but only when you open a file or project, add or remove a task, or come back after a while away. Queue tasks, skip them, or hand one to the AI in a click.',
+    body: 'The Second Brain pane suggests the next five tasks for your repository, each linked to its file and line. The editor finds them itself, without AI: while the pane is open it checks git every few seconds for conflicts, commits to pull or push and changes to commit, and looks for editor errors, untested changes and TODO comments. Connect an AI by API and it also picks the top three (untick “Let AI pick my next tasks” to stop it), but only when you open a file or project, add, finish or remove a task, or come back after a while away. Its picks are kept for each project. Add your own tasks with the files to work on, queue suggestions, skip them, or hand one to the AI in a click.',
   },
   {
     title: 'Light and fast, built in Rust',
