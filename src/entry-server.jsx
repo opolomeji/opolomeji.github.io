@@ -1,11 +1,11 @@
 // Build-time entry: renders each page to static HTML (see scripts/prerender.js).
 import { renderToStaticMarkup } from 'react-dom/server';
 import App from './App.jsx';
-import TypeScriptPage from './pages/TypeScript.jsx';
+import LanguageTranscribePage from './pages/LanguageTranscribe.jsx';
 
 const pages = {
   home: App,
-  typescript: TypeScriptPage,
+  'language-transcribe': LanguageTranscribePage,
 };
 
 export function render(page = 'home') {

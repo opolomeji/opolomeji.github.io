@@ -1,5 +1,5 @@
 // Runs after both Vite builds (see "build" in package.json). For every page in
-// dist (index.html, typescript/index.html, ...):
+// dist (index.html, language-transcribe/index.html, ...):
 //   1. renders its components into the <!--app:NAME--> placeholder, so the page
 //      needs no JavaScript to show its content;
 //   2. inlines the CSS and the small client script, so the first paint needs
@@ -39,7 +39,11 @@ for (const page of pages(dist)) {
 
   // 1. Page content.
   const slot = html.match(/<!--app:([\w-]+)-->/);
-  if (!slot) throw new Error(`${page} has no <!--app:NAME--> placeholder`);
+  if (!slot) {
+    // A plain file from public/ (like the typescript/ redirect): leave it alone.
+    if (!html.includes('type="module"')) continue;
+    throw new Error(`${page} has no <!--app:NAME--> placeholder`);
+  }
   html = html.replace(slot[0], render(slot[1]));
 
   // 2a. Inline the stylesheet.

@@ -78,6 +78,7 @@ h2 { font-size: clamp(28px, 4vw, 40px); margin: 0 0 14px; font-weight: 800; }
 .nav nav a { color: var(--om-efun); text-decoration: none; font-size: 15px; opacity: .8; }
 .nav nav a:hover { opacity: 1; }
 .nav nav a.btn { opacity: 1; color: var(--om-oru); }
+.nav nav a { white-space: nowrap; }
 
 /* Hero */
 .hero {
@@ -247,7 +248,7 @@ h2 { font-size: clamp(28px, 4vw, 40px); margin: 0 0 14px; font-weight: 800; }
 .copy { margin: 0; font-size: 13px; opacity: .5; }
 
 /* Responsive */
-/* Language guide pages (typescript/) */
+/* Language Transcribe page (language-transcribe/) */
 .nav nav a[aria-current='page'] { opacity: 1; color: var(--om-osan); }
 .doc-hero {
   background:
@@ -299,25 +300,55 @@ h2 { font-size: clamp(28px, 4vw, 40px); margin: 0 0 14px; font-weight: 800; }
 .run-output { font-family: var(--mono); font-size: 14px !important; margin: 4px 0 0; }
 .run-output .prompt { color: var(--om-omi); margin-right: 8px; font-family: Inter, system-ui, sans-serif; font-weight: 600; }
 .note-text { opacity: .75; font-size: 15px !important; }
-.lang-tabs { margin-top: 20px; }
+.tabs-examples, .tabs-words { margin-top: 20px; }
 .tab-input { position: absolute; opacity: 0; pointer-events: none; }
-.tab-labels { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 4px; }
+.tab-labels { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
 .tab-label {
   cursor: pointer; padding: 8px 16px; border-radius: 999px; font-weight: 600; font-size: 15px;
   border: 1px solid var(--line-light);
 }
 .tab-label:hover { border-color: var(--om-oru); }
-.tab-panel { display: none; }
-.tab-input.tab-yo:checked ~ .tab-panel.tab-yo,
-.tab-input.tab-ha:checked ~ .tab-panel.tab-ha,
-.tab-input.tab-ig:checked ~ .tab-panel.tab-ig,
-.tab-input.tab-zh:checked ~ .tab-panel.tab-zh,
-.tab-input.tab-ru:checked ~ .tab-panel.tab-ru { display: block; }
-.tab-input.tab-yo:checked ~ .tab-labels .tab-yo,
-.tab-input.tab-ha:checked ~ .tab-labels .tab-ha,
-.tab-input.tab-ig:checked ~ .tab-labels .tab-ig,
-.tab-input.tab-zh:checked ~ .tab-labels .tab-zh,
-.tab-input.tab-ru:checked ~ .tab-labels .tab-ru { background: var(--om-oru); color: var(--om-efun); border-color: var(--om-oru); }
+.panels { margin-top: 8px; }
+.panel { display: none; }
+/* Generated: each radio marks its label and shows the panels it belongs to. An
+   example panel needs both its language and its programming language checked. */
+.ex-lang-yo:checked ~ .tab-labels .ex-lang-yo,
+.ex-lang-ha:checked ~ .tab-labels .ex-lang-ha,
+.ex-lang-ig:checked ~ .tab-labels .ex-lang-ig,
+.ex-lang-zh:checked ~ .tab-labels .ex-lang-zh,
+.ex-lang-ru:checked ~ .tab-labels .ex-lang-ru,
+.ex-prog-py:checked ~ .tab-labels .ex-prog-py,
+.ex-prog-js:checked ~ .tab-labels .ex-prog-js,
+.ex-prog-ts:checked ~ .tab-labels .ex-prog-ts,
+.ex-prog-rs:checked ~ .tab-labels .ex-prog-rs,
+.wl-py:checked ~ .tab-labels .wl-py,
+.wl-js:checked ~ .tab-labels .wl-js,
+.wl-ts:checked ~ .tab-labels .wl-ts,
+.wl-rs:checked ~ .tab-labels .wl-rs { background: var(--om-oru); color: var(--om-efun); border-color: var(--om-oru); }
+.ex-lang-yo:checked ~ .ex-prog-py:checked ~ .panels .panel.ex-lang-yo.ex-prog-py,
+.ex-lang-yo:checked ~ .ex-prog-js:checked ~ .panels .panel.ex-lang-yo.ex-prog-js,
+.ex-lang-yo:checked ~ .ex-prog-ts:checked ~ .panels .panel.ex-lang-yo.ex-prog-ts,
+.ex-lang-yo:checked ~ .ex-prog-rs:checked ~ .panels .panel.ex-lang-yo.ex-prog-rs,
+.ex-lang-ha:checked ~ .ex-prog-py:checked ~ .panels .panel.ex-lang-ha.ex-prog-py,
+.ex-lang-ha:checked ~ .ex-prog-js:checked ~ .panels .panel.ex-lang-ha.ex-prog-js,
+.ex-lang-ha:checked ~ .ex-prog-ts:checked ~ .panels .panel.ex-lang-ha.ex-prog-ts,
+.ex-lang-ha:checked ~ .ex-prog-rs:checked ~ .panels .panel.ex-lang-ha.ex-prog-rs,
+.ex-lang-ig:checked ~ .ex-prog-py:checked ~ .panels .panel.ex-lang-ig.ex-prog-py,
+.ex-lang-ig:checked ~ .ex-prog-js:checked ~ .panels .panel.ex-lang-ig.ex-prog-js,
+.ex-lang-ig:checked ~ .ex-prog-ts:checked ~ .panels .panel.ex-lang-ig.ex-prog-ts,
+.ex-lang-ig:checked ~ .ex-prog-rs:checked ~ .panels .panel.ex-lang-ig.ex-prog-rs,
+.ex-lang-zh:checked ~ .ex-prog-py:checked ~ .panels .panel.ex-lang-zh.ex-prog-py,
+.ex-lang-zh:checked ~ .ex-prog-js:checked ~ .panels .panel.ex-lang-zh.ex-prog-js,
+.ex-lang-zh:checked ~ .ex-prog-ts:checked ~ .panels .panel.ex-lang-zh.ex-prog-ts,
+.ex-lang-zh:checked ~ .ex-prog-rs:checked ~ .panels .panel.ex-lang-zh.ex-prog-rs,
+.ex-lang-ru:checked ~ .ex-prog-py:checked ~ .panels .panel.ex-lang-ru.ex-prog-py,
+.ex-lang-ru:checked ~ .ex-prog-js:checked ~ .panels .panel.ex-lang-ru.ex-prog-js,
+.ex-lang-ru:checked ~ .ex-prog-ts:checked ~ .panels .panel.ex-lang-ru.ex-prog-ts,
+.ex-lang-ru:checked ~ .ex-prog-rs:checked ~ .panels .panel.ex-lang-ru.ex-prog-rs,
+.wl-py:checked ~ .panels .panel.wl-py,
+.wl-js:checked ~ .panels .panel.wl-js,
+.wl-ts:checked ~ .panels .panel.wl-ts,
+.wl-rs:checked ~ .panels .panel.wl-rs { display: block; }
 .tab-input:focus-visible ~ .tab-labels { outline: 2px solid var(--om-omi); outline-offset: 4px; border-radius: 999px; }
 .table-wrap { overflow-x: auto; margin: 16px 0 24px; }
 .doc-table { border-collapse: collapse; min-width: 100%; font-size: 15px; }
@@ -354,6 +385,7 @@ h2 { font-size: clamp(28px, 4vw, 40px); margin: 0 0 14px; font-weight: 800; }
   .lede { max-width: 100%; }
   .nav nav a:not(.btn):not(.nav-doc) { display: none; }
   .nav nav { gap: 16px; }
+  .nav-long { display: none; }
   .brand img { height: 28px; }
   .status span:nth-child(2) { display: none; }
 }

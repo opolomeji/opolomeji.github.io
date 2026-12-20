@@ -19,7 +19,7 @@ function siteMeta() {
     transformIndexHtml(html, ctx) {
       const prefix = siteUrl ? `${siteUrl}/` : base
       html = html.replaceAll('%OG_IMAGE%', `${prefix}brand/og-image-1200x630.png`)
-      // The page's own path: '' for the home page, 'typescript/' for typescript/index.html.
+      // The page's own path: '' for the home page, 'language-transcribe/' for language-transcribe/index.html.
       const page = ctx.path.replace(/^\//, '').replace(/index\.html$/, '')
       const url = `${canonicalUrl}/${page}`
       const canonical = canonicalUrl
@@ -56,7 +56,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         home: fileURLToPath(new URL('index.html', import.meta.url)),
-        typescript: fileURLToPath(new URL('typescript/index.html', import.meta.url)),
+        'language-transcribe': fileURLToPath(new URL('language-transcribe/index.html', import.meta.url)),
       },
     },
     // The client script is inlined into the page, so it must not import a polyfill.

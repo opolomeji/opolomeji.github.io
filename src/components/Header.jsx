@@ -1,6 +1,6 @@
 import logo from '../assets/logo-horizontal-dark-bg.svg';
 
-// `current` is the page the header is on ('home' or 'typescript').
+// `current` is the page the header is on ('home' or 'language-transcribe').
 export default function Header({ current = 'home' }) {
   const base = import.meta.env.BASE_URL;
   return (
@@ -11,8 +11,12 @@ export default function Header({ current = 'home' }) {
         </a>
         <nav>
           <a href={`${base}#features`}>Features</a>
-          <a href={`${base}typescript/`} className="nav-doc" aria-current={current === 'typescript' ? 'page' : undefined}>
-            TypeScript
+          <a
+            href={`${base}language-transcribe/`}
+            className="nav-doc"
+            aria-current={current === 'language-transcribe' ? 'page' : undefined}
+          >
+            <span className="nav-long">Language </span>Transcribe
           </a>
           <a href={`${base}#name`}>About</a>
           <a href={`${base}#download`}>Download</a>
