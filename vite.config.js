@@ -1,4 +1,5 @@
 import react from '@vitejs/plugin-react'
+import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'
 
 // Deployment settings, all optional (see README "Deploying to GitHub Pages"):
@@ -15,11 +16,14 @@ const canonicalUrl = (process.env.CANONICAL_URL || siteUrl).replace(/\/+$/, '')
 function siteMeta() {
   return {
     name: 'site-meta',
-    transformIndexHtml(html) {
+    transformIndexHtml(html, ctx) {
       const prefix = siteUrl ? `${siteUrl}/` : base
       html = html.replaceAll('%OG_IMAGE%', `${prefix}brand/og-image-1200x630.png`)
+      // The page's own path: '' for the home page, 'typescript/' for typescript/index.html.
+      const page = ctx.path.replace(/^\//, '').replace(/index\.html$/, '')
+      const url = `${canonicalUrl}/${page}`
       const canonical = canonicalUrl
-        ? `<link rel="canonical" href="${canonicalUrl}/" />\n    <meta property="og:url" content="${canonicalUrl}/" />`
+        ? `<link rel="canonical" href="${url}" />\n    <meta property="og:url" content="${url}" />`
         : ''
       return html.replace('<!--%CANONICAL%-->', canonical)
     },
@@ -38,7 +42,7 @@ function devRender() {
     },
     async transformIndexHtml(html) {
       const { render } = await server.ssrLoadModule('/src/entry-server.jsx')
-      return html.replace('<!--app-->', render())
+      return html.replace(/<!--app:([\w-]+)-->/, (_, page) => render(page))
     },
   }
 }
@@ -48,6 +52,13 @@ export default defineConfig({
   base,
   plugins: [react(), siteMeta(), devRender()],
   build: {
+    // One HTML file per page. Add new pages here and in src/entry-server.jsx.
+    rollupOptions: {
+      input: {
+        home: fileURLToPath(new URL('index.html', import.meta.url)),
+        typescript: fileURLToPath(new URL('typescript/index.html', import.meta.url)),
+      },
+    },
     // The client script is inlined into the page, so it must not import a polyfill.
     modulePreload: { polyfill: false },
     // Inline the small SVG logos as data URIs: no extra requests, and the

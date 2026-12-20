@@ -1,7 +1,15 @@
-// Build-time entry: renders the page to static HTML (see scripts/prerender.js).
+// Build-time entry: renders each page to static HTML (see scripts/prerender.js).
 import { renderToStaticMarkup } from 'react-dom/server';
 import App from './App.jsx';
+import TypeScriptPage from './pages/TypeScript.jsx';
 
-export function render() {
-  return renderToStaticMarkup(<App />);
+const pages = {
+  home: App,
+  typescript: TypeScriptPage,
+};
+
+export function render(page = 'home') {
+  const Page = pages[page];
+  if (!Page) throw new Error(`no page named ${page}`);
+  return renderToStaticMarkup(<Page />);
 }

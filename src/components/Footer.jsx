@@ -1,6 +1,7 @@
 import icon from '../assets/app-icon.svg';
 
 export default function Footer() {
+  const base = import.meta.env.BASE_URL;
   return (
     <footer className="site-footer">
       <div className="wrap footer-row">
@@ -12,9 +13,10 @@ export default function Footer() {
           </div>
         </div>
         <nav>
-          <a href="#features">Features</a>
-          <a href="#download">Download</a>
-          <a href="#name">About the name</a>
+          <a href={`${base}#features`}>Features</a>
+          <a href={`${base}typescript/`}>TypeScript</a>
+          <a href={`${base}#download`}>Download</a>
+          <a href={`${base}#name`}>About the name</a>
         </nav>
         <p className="copy">© {new Date().getFullYear()} Ọpọlọ Méjì</p>
       </div>
