@@ -1,6 +1,4 @@
-import { useState } from 'react';
 import { cliInstall, downloads, release } from '../config.js';
-import { detectOS } from '../os.js';
 
 const icons = {
   mac: (
@@ -12,20 +10,9 @@ const icons = {
   ),
 };
 
+// Rendered to HTML at build time. src/main.js marks the visitor's platform
+// ("Your system") and makes the Copy button work.
 export default function Download() {
-  const [os] = useState(detectOS);
-  const [copied, setCopied] = useState(false);
-
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(cliInstall);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1600);
-    } catch {
-      /* clipboard blocked: the command is still selectable */
-    }
-  };
-
   return (
     <section className="download" id="download">
       <div className="wrap">
@@ -37,7 +24,7 @@ export default function Download() {
 
         <div className="platforms">
           {downloads.map((d) => (
-            <div key={d.id} className={`platform${d.id === os ? ' current' : ''}`}>
+            <div key={d.id} className="platform" data-os={d.id}>
               <svg viewBox="0 0 24 24" width="36" height="36" fill="currentColor" aria-hidden="true">
                 {icons[d.id]}
               </svg>
@@ -50,7 +37,6 @@ export default function Download() {
                   </a>
                 ))}
               </div>
-              {d.id === os && <span className="badge">Your system</span>}
             </div>
           ))}
         </div>
@@ -58,13 +44,13 @@ export default function Download() {
         <div className="cli">
           <div>
             <h3>Prefer the terminal?</h3>
-            <p>Install the <code>opolo</code> command-line tool on macOS or Linux.</p>
+            <p>Install Ọpọlọ Méjì and the <code>opolo-meji</code> command on macOS or Linux.</p>
           </div>
           <div className="cli-box">
             <code>
               <span className="prompt">$</span> {cliInstall}
             </code>
-            <button type="button" onClick={copy}>{copied ? 'Copied' : 'Copy'}</button>
+            <button type="button" data-copy={cliInstall}>Copy</button>
           </div>
         </div>
       </div>

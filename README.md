@@ -12,9 +12,17 @@ npm run build    # production build in dist/
 
 - `src/config.js`: version, release date, download URLs, CLI install command. Downloads point at the latest release of [opolomeji/opolomeji](https://github.com/opolomeji/opolomeji/releases).
 - `public/install.sh`: the script behind `curl -fsSL https://opolomeji.github.io/install.sh | sh`. It installs from the same releases.
+- `src/main.js`: the only JavaScript visitors download (about 1 kB). It picks their OS for the download button, marks "Your system" and runs the Copy button.
 - `src/components/`: page sections (Header, Hero, EditorPreview, Features, Name, Download, Footer).
 - `src/styles.css`: brand colours are CSS variables at the top (Òru, Òru Indigo, Ọsàn, Omi, Ẹfun).
 - `public/`: favicons, web manifest and Open Graph image copied from the brand kit.
+- `src/fonts/`: self-hosted Inter and JetBrains Mono, declared in `src/fonts.css`.
+
+## How the page is built
+
+The components are React, but React never reaches the browser. `npm run build` renders them to static HTML (`src/entry-server.jsx`, then `scripts/prerender.js`), inlines the CSS and `src/main.js` into `index.html`, and preloads the main font. The whole page arrives in one ~11 kB gzipped request; fonts follow, and only the subsets the text uses are fetched. `npm run dev` renders the same way.
+
+Because the page is static, components can't use state or effects (`useState`, `useEffect`, event handlers): put any behaviour in `src/main.js` and mark the elements it needs with `data-` attributes.
 
 ## Releases
 

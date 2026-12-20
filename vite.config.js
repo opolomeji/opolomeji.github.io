@@ -26,8 +26,33 @@ function siteMeta() {
   }
 }
 
+// In `npm run dev`, render the components into the page the way
+// scripts/prerender.js does for the production build.
+function devRender() {
+  let server
+  return {
+    name: 'dev-render',
+    apply: 'serve',
+    configureServer(s) {
+      server = s
+    },
+    async transformIndexHtml(html) {
+      const { render } = await server.ssrLoadModule('/src/entry-server.jsx')
+      return html.replace('<!--app-->', render())
+    },
+  }
+}
+
 // https://vite.dev/config/
 export default defineConfig({
   base,
-  plugins: [react(), siteMeta()],
+  plugins: [react(), siteMeta(), devRender()],
+  build: {
+    // The client script is inlined into the page, so it must not import a polyfill.
+    modulePreload: { polyfill: false },
+    // Inline the small SVG logos as data URIs: no extra requests, and the
+    // server-side build gives the same result without emitting files. Never
+    // inline fonts: each one is only fetched when the page needs it.
+    assetsInlineLimit: (file, content) => file.endsWith('.svg') && content.length < 8192,
+  },
 })
