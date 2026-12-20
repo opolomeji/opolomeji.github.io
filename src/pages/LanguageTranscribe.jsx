@@ -7,13 +7,13 @@ import { downloads, release } from '../config.js';
 
 const contents = [
   ['start', 'Get started'],
-  ['supported', 'Supported languages'],
+  ['supported', 'Languages'],
   ['examples', 'Examples'],
-  ['header', 'The language header'],
-  ['rules', 'What gets transcribed'],
-  ['running', 'How running works'],
+  ['header', 'Naming the language'],
+  ['rules', 'What changes'],
+  ['running', 'How it runs'],
   ['words', 'Word list'],
-  ['limits', 'Limits'],
+  ['limits', 'Good to know'],
 ];
 
 function K({ children }) {
@@ -57,11 +57,11 @@ export default function LanguageTranscribePage() {
         <section className="doc-hero" id="top">
           <div className="wrap">
             <p className="eyebrow">Language Transcribe</p>
-            <h1>Program in Yorùbá, Hausa, Igbo, Chinese or Russian.</h1>
+            <h1>Code in your own language.</h1>
             <p className="lede">
-              Language Transcribe lets you write Python, JavaScript, TypeScript and Rust with keywords in
-              your own language. When you run the code from the Run pane, Ọpọlọ Méjì transcribes the
-              keywords back to English, runs the result, and points any errors at the lines you wrote.
+              Write Python, JavaScript, TypeScript or Rust with words from Yorùbá, Hausa, Igbo, Chinese or
+              Russian. Press run, and Ọpọlọ Méjì turns your words into code the computer understands. If
+              something goes wrong, the error points at the line you wrote.
             </p>
             <nav className="doc-toc" aria-label="On this page">
               {contents.map(([id, label]) => (
@@ -76,28 +76,28 @@ export default function LanguageTranscribePage() {
             <h2>Get started</h2>
             <ol className="steps">
               <li>
-                <b>Open or create a code file</b> in Python, JavaScript, TypeScript or Rust.
+                <b>Open a code file</b> in Python, JavaScript, TypeScript or Rust.
               </li>
               <li>
-                <b>Name its language in the first three lines</b>, as a comment. In Python:
+                <b>Say which language you’re writing in</b>, with a comment in one of the first three
+                lines. In Python:
                 <Code code="# language: yo" prog="py" />
                 In JavaScript, TypeScript and Rust:
                 <Code code="// language: yo" />
               </li>
               <li>
-                <b>Write the keywords in that language.</b> Your own names, strings and comments stay
-                exactly as you write them, in any language.
+                <b>Write your code with words from that language.</b> Your own names, text and comments
+                stay just as you type them.
               </li>
               <li>
-                <b>Run it from the Run pane.</b> Type the command you would normally use, such as{' '}
-                <code>python3 main.py</code>, <code>node main.js</code> or <code>cargo run</code>, and press
-                Enter. The IDE transcribes the project and then runs the command.
+                <b>Run it from the Run pane.</b> Type your usual command, like <code>python3 main.py</code>,{' '}
+                <code>node main.js</code> or <code>cargo run</code>, and press Enter.
               </li>
             </ol>
           </section>
 
           <section id="supported">
-            <h2>Supported languages</h2>
+            <h2>Languages</h2>
             <div className="two-col">
               <div className="table-wrap">
                 <table className="doc-table">
@@ -119,7 +119,7 @@ export default function LanguageTranscribePage() {
                 <table className="doc-table">
                   <caption>Programming languages</caption>
                   <thead>
-                    <tr><th>Language</th><th>Files</th><th>Header</th></tr>
+                    <tr><th>Language</th><th>Files</th><th>Comment</th></tr>
                   </thead>
                   <tbody>
                     {programs.map((p) => (
@@ -138,9 +138,9 @@ export default function LanguageTranscribePage() {
           <section id="examples">
             <h2>Examples</h2>
             <p>
-              The same small program, adding up a shopping cart, in every combination. Pick a language and
-              a programming language: on the left is what you write; on the right is what the IDE runs.
-              Each pair here was produced by the IDE’s own transcriber, then compiled or run.
+              One small program that adds up a shopping cart, in every combination. Pick a language: on
+              the left is what you write, on the right is what actually runs. Every example was made by the
+              editor itself and tested.
             </p>
             <div className="tabs-examples">
               <Radios group="ex-lang" items={languages} checked="yo" />
@@ -167,22 +167,23 @@ export default function LanguageTranscribePage() {
               </div>
             </div>
             <p className="note-text">
-              In the Yorùbá versions the names (<code>ọjà</code>, <code>owó</code>, <code>àpò</code>) are
-              Yoruba too; in the others they are English. Either works: only keywords change.
+              In Yorùbá, the names (<code>ọjà</code>, <code>owó</code>, <code>àpò</code>) are Yorùbá too.
+              In the others they’re English. Both work: only the keywords change.
             </p>
           </section>
 
           <section id="header">
-            <h2>The language header</h2>
+            <h2>Naming the language</h2>
             <p>
-              A comment in the first three lines of a file names its language. Upper or lower case,{' '}
-              <code>language</code> or <code>lang</code>, and <code>:</code> or <code>=</code> all work:
+              Put a comment in the first three lines of a file to say its language. Capital or small
+              letters, <code>language</code> or <code>lang</code>, and <code>:</code> or <code>=</code> all
+              work:
             </p>
             <Code code={'// language: yo\n// lang = Yorùbá'} />
             <div className="table-wrap">
               <table className="doc-table">
                 <thead>
-                  <tr><th>Language</th><th>Header</th><th>Also accepted</th></tr>
+                  <tr><th>Language</th><th>Comment</th><th>Also accepted</th></tr>
                 </thead>
                 <tbody>
                   {languages.map((l) => (
@@ -202,80 +203,77 @@ export default function LanguageTranscribePage() {
             </div>
             <ul>
               <li>
-                <b>No header:</b> the file is read in the IDE’s display language, set in{' '}
+                <b>No comment?</b> The file is read in the editor’s own language, set in{' '}
                 <i>Settings → Language → Display Language</i>.
               </li>
               <li>
-                <b><code>language: en</code></b> keeps a file exactly as written. Add it to English files when
-                the IDE is set to another language.
+                <b><code>language: en</code></b> keeps a file exactly as written. Use it on English files when
+                the editor is set to another language.
               </li>
             </ul>
           </section>
 
           <section id="rules">
-            <h2>What gets transcribed</h2>
+            <h2>What changes</h2>
             <div className="two-col">
               <div>
-                <h3>Transcribed</h3>
+                <h3>Changed</h3>
                 <ul>
-                  <li>The keywords and built-ins in the <a href="#words">word list</a>.</li>
+                  <li>The words in the <a href="#words">word list</a>.</li>
                   <li>
                     Code inside Python f-strings (<code>{'{…}'}</code>) and JavaScript or TypeScript
                     template strings (<code>{'${…}'}</code>).
                   </li>
                   <li>
-                    Words however their marks are typed: <code>ọ</code> as one character or as{' '}
-                    <code>o</code> plus a combining dot gives the same word.
+                    Letters with marks, however you type them: <code>ọ</code> as one character or as{' '}
+                    <code>o</code> plus a dot is the same word.
                   </li>
                 </ul>
               </div>
               <div>
-                <h3>Left as written</h3>
+                <h3>Left alone</h3>
                 <ul>
-                  <li>Strings, comments, numbers, regular expressions, Rust raw strings, chars and lifetimes.</li>
-                  <li>Names you choose: variables, functions, types, properties.</li>
+                  <li>Text in quotes, comments, numbers and regular expressions (and Rust raw strings, chars and lifetimes).</li>
+                  <li>Names you make up: variables, functions, types and properties.</li>
                   <li>
-                    Any name after a dot, so <code>o.iye</code> or <code>items.length</code> never change.
+                    Anything after a dot, so <code>o.iye</code> and <code>items.length</code> stay as they are.
                   </li>
-                  <li>Keywords that aren’t in the list: write those in English.</li>
+                  <li>Words that aren’t in the list. Write those in English.</li>
                 </ul>
               </div>
             </div>
             <p>
-              One word means the same idea in every programming language, in that language’s own form.{' '}
-              <code>tẹ̀jáde</code> becomes <K>print</K> in Python, <K>console.log</K> in JavaScript and
-              TypeScript, and <K>println!</K> in Rust; <code>iṣẹ́</code> becomes <K>def</K>,{' '}
-              <K>function</K> or <K>fn</K>; <code>àti</code> becomes <K>and</K> or <K>&amp;&amp;</K>.
+              One word works in every programming language. <code>tẹ̀jáde</code> becomes <K>print</K> in
+              Python, <K>console.log</K> in JavaScript and TypeScript, and <K>println!</K> in Rust.{' '}
+              <code>iṣẹ́</code> becomes <K>def</K>, <K>function</K> or <K>fn</K>. <code>àti</code> becomes{' '}
+              <K>and</K> or <K>&amp;&amp;</K>.
             </p>
           </section>
 
           <section id="running">
-            <h2>How running works</h2>
+            <h2>How it runs</h2>
             <ol className="steps">
               <li>
-                When you start a command from the Run pane, the IDE copies your project into a hidden
-                folder, <code>.alcatrace-build/</code>, with each file written in another language
-                transcribed to English.
+                When you run a command from the Run pane, the editor copies your project into a hidden
+                folder, <code>.alcatrace-build/</code>, and turns your words into English there.
               </li>
-              <li>The command runs in that folder, so Python, Node, <code>tsc</code> and Cargo see ordinary code.</li>
+              <li>Your command runs in that folder, so Python, Node, <code>tsc</code> and Cargo see normal code.</li>
               <li>
-                File paths in the output are changed back to your project’s. Lines never move, so line
-                numbers in errors match your file.
+                Errors point back to your own files, and the line numbers match, because no lines move.
               </li>
             </ol>
             <ul>
               <li>
-                Later runs only rewrite files that changed, and remove files you deleted.{' '}
+                After the first run, only changed files are copied again, and deleted files are removed.{' '}
                 <code>node_modules</code>, <code>.venv</code> and <code>venv</code> are linked, not copied;{' '}
-                <code>.git</code> and <code>target</code> are left out.
+                <code>.git</code> and <code>target</code> are skipped.
               </li>
               <li>
-                The folder has its own <code>.gitignore</code>, so there is nothing to commit, and the file
-                tree and search skip it.
+                Git ignores the hidden folder, and so do the file tree and search, so you never see it.
               </li>
-              <li>A project with nothing to transcribe runs in place, as usual.</li>
+              <li>If there’s nothing to change, your project runs as normal.</li>
               <li>
-                Only the Run pane transcribes. A command typed in the terminal runs your files as written.
+                Only the Run pane does this. Commands typed in the terminal run your files as they are.
               </li>
             </ul>
           </section>
@@ -283,9 +281,8 @@ export default function LanguageTranscribePage() {
           <section id="words">
             <h2>Word list</h2>
             <p>
-              Every word code can be written with: {total} ideas across the four programming languages.
-              Each word is a single word with no spaces, so write it as shown. Pick a programming language
-              to see its words.
+              All {total} words you can code with, across the four programming languages. Each is a single
+              word with no spaces, so type it exactly as shown. Pick a programming language to see its words.
             </p>
             <div className="tabs-words">
               <Radios group="wl" items={programs} checked="py" />
@@ -325,19 +322,19 @@ export default function LanguageTranscribePage() {
           </section>
 
           <section id="limits">
-            <h2>Limits</h2>
+            <h2>Good to know</h2>
             <ul>
               <li>
-                Messages from compilers and interpreters are in English, and the code they quote is the
-                transcribed code. The file and line point at what you wrote.
+                Error messages from Python, Node and the rest are in English and show the changed code, but
+                the file and line point at what you wrote.
               </li>
               <li>
-                In a file with no header, while the IDE is set to another language, a name of yours that
-                matches a word in the list is transcribed too. A header avoids it.
+                In a file with no language comment, while the editor is set to another language, a name of
+                yours that matches a word in the list gets changed too. Adding the comment stops this.
               </li>
               <li>
-                <b>The {nameOf('yo').name}, Hausa and Igbo words are a first draft</b> and need checking by
-                native speakers. Suggest a better word in an{' '}
+                <b>The {nameOf('yo').name}, Hausa and Igbo words are a first draft</b> and still need
+                checking by native speakers. Know a better word? Suggest it in an{' '}
                 <a href="https://github.com/opolomeji/opolomeji/issues">issue on GitHub</a>.
               </li>
             </ul>
@@ -346,7 +343,7 @@ export default function LanguageTranscribePage() {
           <aside className="doc-cta">
             <div>
               <h2>Try it</h2>
-              <p>Download Ọpọlọ Méjì, open a code file and add <code>language: yo</code> at the top.</p>
+              <p>Download Ọpọlọ Méjì, open a code file and put <code>language: yo</code> at the top.</p>
               {!release.hasLanguageTranscribe && (
                 <p className="cta-note">
                   Language Transcribe isn’t in version {release.version} yet: it arrives in the next release.
