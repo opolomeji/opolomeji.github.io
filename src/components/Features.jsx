@@ -7,6 +7,7 @@ import {
   LocalModelIcon,
   ProtectIcon,
   ScheduleIcon,
+  SecondBrainIcon,
   YorubaIcon,
 } from './FeatureIcons.jsx';
 
@@ -30,6 +31,11 @@ const features = [
     title: 'Understand every line',
     Icon: ExplainIcon,
     body: 'Ask about any line an agent adds and get a plain-language explanation of what it does and why it’s there. You stay the one who knows the code.',
+  },
+  {
+    title: 'Second Brain, your task tracker',
+    Icon: SecondBrainIcon,
+    body: 'The Second Brain pane suggests the next five tasks for your repository, most urgent first: merge conflicts, editor errors, commits to pull or push, changed code no test covers, and TODO or FIXME comments. Each links to its file and line. Queue them with your own tasks, skip the rest, or hand one to the AI in a click.',
   },
   {
     title: 'Light and fast, built in Rust',

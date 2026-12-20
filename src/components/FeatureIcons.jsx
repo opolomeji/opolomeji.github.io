@@ -142,3 +142,22 @@ export const AccountsIcon = () => (
     <Account x={70} y={58} col={OMI} />
   </Svg>
 );
+
+// A task list: a header with the Second Brain dot, then tasks with tick boxes.
+export const SecondBrainIcon = () => (
+  <Svg label="A list of suggested tasks, the first one ticked">
+    <Win />
+    <circle cx="16" cy="13" r="3.5" fill={OMI} />
+    {[
+      [40, true, 70],
+      [62, false, 84],
+      [84, false, 56],
+    ].map(([y, done, len]) => (
+      <g key={y}>
+        <rect x="18" y={y - 8} width="16" height="16" rx="4" fill={done ? OMI : PAPER} stroke={INK} strokeWidth="4" />
+        {done && <path d={`M21 ${y}l4 4 7-8`} fill="none" stroke={PAPER} strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />}
+        <path d={`M44 ${y}h${len}`} stroke={done ? MUTE : y === 62 ? OSAN : MUTE} strokeWidth="6" strokeLinecap="round" />
+      </g>
+    ))}
+  </Svg>
+);
