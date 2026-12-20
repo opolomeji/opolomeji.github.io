@@ -55,12 +55,12 @@ const features = [
   {
     title: 'Git, built in',
     Icon: GitIcon,
-    body: 'Everything you do in git, without leaving the editor. Commit, push, pull, switch branches, merge and rebase in a few clicks. Stuck on a conflict? Continue, skip or abort, and undo your last step.',
+    body: 'Everything you do in git, without leaving the editor. Commit, push, pull, fetch, switch branches, merge, rebase and cherry-pick in a few clicks. Stuck on a conflict? Continue, skip or abort, and undo or redo your last step.',
   },
   {
     title: 'Several accounts, signed in at once',
     Icon: AccountsIcon,
-    body: 'Work and personal accounts, side by side. Sign in to GitHub or any git host and stay signed in to as many accounts as you need. Sign each one out on its own.',
+    body: 'Work and personal accounts, side by side. Sign in to GitHub in your browser, or to any git host with a personal access token, and stay signed in to as many accounts as you need. Sign each one out on its own.',
   },
 ];
 
