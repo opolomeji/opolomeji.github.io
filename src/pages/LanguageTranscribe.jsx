@@ -3,6 +3,7 @@ import Footer from '../components/Footer.jsx';
 import Code from '../components/Code.jsx';
 import { languages, programs, wordGroups } from '../data/transcribe-words.js';
 import { examples } from '../data/transcribe-examples.js';
+import { downloads, release } from '../config.js';
 
 const contents = [
   ['start', 'Get started'],
@@ -346,8 +347,19 @@ export default function LanguageTranscribePage() {
             <div>
               <h2>Try it</h2>
               <p>Download Ọpọlọ Méjì, open a code file and add <code>language: yo</code> at the top.</p>
+              {!release.hasLanguageTranscribe && (
+                <p className="cta-note">
+                  Language Transcribe isn’t in version {release.version} yet: it arrives in the next release.
+                </p>
+              )}
             </div>
-            <a className="btn btn-primary" href={`${import.meta.env.BASE_URL}#download`}>Download</a>
+            <div className="cta-actions">
+              {/* Rendered for macOS; src/main.js switches it to the visitor's system. */}
+              <a className="btn btn-primary" href={downloads[0].links[0].href} data-primary-download>
+                Download for {downloads[0].os}
+              </a>
+              <a className="cta-other" href={`${import.meta.env.BASE_URL}#download`}>Other systems and versions</a>
+            </div>
           </aside>
         </div>
       </main>

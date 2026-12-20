@@ -41,7 +41,7 @@ Releases are built by the **Release** workflow in the private source repo, [Arte
 
 Each file has a matching `.sha256`, which install.sh checks. On macOS, install.sh copies the app to `/Applications` and adds an `opolo-meji` command that opens it. On Linux, `opolo-meji` is installed to `~/.local/bin`. If you rename a file, change it in the workflow, `src/config.js` and `public/install.sh` together.
 
-Update `release.version` and `release.date` in `src/config.js` when you cut a release.
+Update `release.version` and `release.date` in `src/config.js` when you cut a release. Set `release.hasLanguageTranscribe` to `true` once a release includes Language Transcribe; until then its page says the feature arrives in the next release.
 
 ## Deploying to GitHub Pages
 

@@ -366,6 +366,9 @@ h2 { font-size: clamp(28px, 4vw, 40px); margin: 0 0 14px; font-weight: 800; }
 .doc-cta h2 { margin: 0 0 6px; }
 .doc-cta p { margin: 0; opacity: .8; }
 .doc-cta :not(pre) > code { background: #fff6ec1a; }
+.doc-cta .cta-note { margin-top: 10px; font-size: 14.5px !important; color: var(--om-osan); opacity: 1; }
+.cta-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.doc-body .doc-cta a.cta-other { color: var(--om-efun); opacity: .75; font-size: 14px; }
 
 @media (max-width: 960px) {
   .feature-list { grid-template-columns: 1fr; gap: 56px; }

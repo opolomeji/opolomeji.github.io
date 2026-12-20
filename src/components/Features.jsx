@@ -1,7 +1,9 @@
 import {
+  AccountsIcon,
   AgentsIcon,
   ExplainIcon,
   FastIcon,
+  GitIcon,
   LocalModelIcon,
   ProtectIcon,
   ScheduleIcon,
@@ -43,6 +45,16 @@ const features = [
     title: 'Scheduled commits and pushes',
     Icon: ScheduleIcon,
     body: 'Choose the times when commits and pushes are allowed. Agents can keep working outside those hours, but their changes wait for the next window, so nothing lands in your repository when you aren’t around to review it.',
+  },
+  {
+    title: 'Git, built in',
+    Icon: GitIcon,
+    body: 'Stage, commit, push, pull and fetch, switch branches, merge, rebase and cherry-pick from the Source Control pane. When one stops on conflicts, continue, skip or abort it, and undo or redo the last commit, merge, rebase, cherry-pick or pull.',
+  },
+  {
+    title: 'Several accounts, signed in at once',
+    Icon: AccountsIcon,
+    body: 'Sign in to GitHub in the browser, or to any git host with a personal access token, and stay signed in to as many accounts as you need. Source Control lists each one, and each signs out on its own.',
   },
 ];
 

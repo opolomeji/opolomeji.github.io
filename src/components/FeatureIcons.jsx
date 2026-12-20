@@ -112,3 +112,33 @@ export const ScheduleIcon = () => (
     <path d="M148 72V24M136 36l12-12 12 12" fill="none" stroke={OMI} strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
   </Svg>
 );
+
+export const GitIcon = () => (
+  <Svg label="A branch leaving the main line and merging back">
+    <path d="M20 84H140" stroke={INK} strokeWidth="5" strokeLinecap="round" />
+    <path d="M44 84C44 50 60 34 80 34S116 50 116 84" fill="none" stroke={OSAN} strokeWidth="5" strokeLinecap="round" />
+    {[20, 44, 116, 140].map((x) => (
+      <circle key={x} cx={x} cy="84" r="9" fill={x === 140 ? OMI : PAPER} stroke={INK} strokeWidth="4" />
+    ))}
+    <circle cx="80" cy="34" r="9" fill={PAPER} stroke={OSAN} strokeWidth="4" />
+    <path d="M73 14h14" stroke={OMI} strokeWidth="5" strokeLinecap="round" />
+  </Svg>
+);
+
+// One signed-in account: a card with a face and a tick.
+const Account = ({ x, y, col }) => (
+  <g>
+    <rect x={x} y={y} width="74" height="46" rx="8" fill={PAPER} stroke={INK} strokeWidth="5" />
+    <circle cx={x + 20} cy={y + 18} r="7" fill="none" stroke={col} strokeWidth="4" />
+    <path d={`M${x + 9} ${y + 38}c3-7 19-7 22 0`} fill="none" stroke={col} strokeWidth="4" strokeLinecap="round" />
+    <path d={`M${x + 40} ${y + 17}h22M${x + 40} ${y + 29}h14`} stroke={MUTE} strokeWidth="5" strokeLinecap="round" />
+  </g>
+);
+
+export const AccountsIcon = () => (
+  <Svg label="Several git accounts signed in at once">
+    <Account x={14} y={10} col={OMI} />
+    <Account x={42} y={34} col={OSAN} />
+    <Account x={70} y={58} col={OMI} />
+  </Svg>
+);

@@ -1,8 +1,11 @@
 // Site content you'll want to edit: version, release date and download links.
 
 export const release = {
-  version: '1.0.0',
-  date: '18 December 2026',
+  version: '0.1.0',
+  date: '20 December 2026',
+  // Whether the release above includes Language Transcribe. While false, the
+  // Language Transcribe page says it arrives in the next release.
+  hasLanguageTranscribe: false,
   changelogUrl: 'https://github.com/opolomeji/opolomeji/releases/latest',
 };
 
