@@ -13,10 +13,10 @@ export default function Footer() {
           </div>
         </div>
         <nav>
-          <a href={`${base}#features`}>Features</a>
-          <a href={`${base}language-transcribe/`}>Language Transcribe</a>
-          <a href={`${base}#download`}>Download</a>
-          <a href={`${base}#name`}>About the name</a>
+          <a href={`${base}features`}>Features</a>
+          <a href={`${base}language-transcribe`}>Language Transcribe</a>
+          <a href={`${base}download`}>Download</a>
+          <a href={`${base}name`}>About the name</a>
         </nav>
         <p className="copy">© {new Date().getFullYear()} Ọpọlọ Méjì</p>
       </div>

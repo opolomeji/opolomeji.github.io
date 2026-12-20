@@ -248,7 +248,10 @@ h2 { font-size: clamp(28px, 4vw, 40px); margin: 0 0 14px; font-weight: 800; }
 .copy { margin: 0; font-size: 13px; opacity: .5; }
 
 /* Responsive */
-/* Language Transcribe page (language-transcribe/) */
+/* 404: the hero fills the window down to the footer. */
+.not-found .doc-hero { min-height: calc(100vh - 68px - 127px); }
+
+/* Language Transcribe page (language-transcribe.html) */
 .nav nav a[aria-current='page'] { opacity: 1; color: var(--om-osan); }
 .doc-hero {
   background:

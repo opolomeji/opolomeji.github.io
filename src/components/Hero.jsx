@@ -32,7 +32,7 @@ export default function Hero() {
             <span data-other-os>
               {others.map((d, i) => (
                 <span key={d.id}>
-                  <a href="#download">{d.os}</a>
+                  <a href={`${import.meta.env.BASE_URL}download`}>{d.os}</a>
                   {i < others.length - 1 ? ' and ' : ''}
                 </span>
               ))}

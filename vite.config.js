@@ -19,8 +19,8 @@ function siteMeta() {
     transformIndexHtml(html, ctx) {
       const prefix = siteUrl ? `${siteUrl}/` : base
       html = html.replaceAll('%OG_IMAGE%', `${prefix}brand/og-image-1200x630.png`)
-      // The page's own path: '' for the home page, 'language-transcribe/' for language-transcribe/index.html.
-      const page = ctx.path.replace(/^\//, '').replace(/index\.html$/, '')
+      // The page's own path: '' for the home page, 'language-transcribe' for language-transcribe.html.
+      const page = ctx.path.replace(/^\//, '').replace(/(index)?\.html$/, '')
       const url = `${canonicalUrl}/${page}`
       const canonical = canonicalUrl
         ? `<link rel="canonical" href="${url}" />\n    <meta property="og:url" content="${url}" />`
@@ -52,11 +52,14 @@ export default defineConfig({
   base,
   plugins: [react(), siteMeta(), devRender()],
   build: {
-    // One HTML file per page. Add new pages here and in src/entry-server.jsx.
+    // One HTML file per page. Add new pages here, in src/entry-server.jsx and in
+    // src/routes.js. The home page's sections (/features, ...) are copies of
+    // index.html written by scripts/prerender.js.
     rollupOptions: {
       input: {
         home: fileURLToPath(new URL('index.html', import.meta.url)),
-        'language-transcribe': fileURLToPath(new URL('language-transcribe/index.html', import.meta.url)),
+        'language-transcribe': fileURLToPath(new URL('language-transcribe.html', import.meta.url)),
+        'not-found': fileURLToPath(new URL('404.html', import.meta.url)),
       },
     },
     // The client script is inlined into the page, so it must not import a polyfill.

@@ -355,7 +355,7 @@ export default function LanguageTranscribePage() {
               <a className="btn btn-primary" href={downloads[0].links[0].href} data-primary-download>
                 Download for {downloads[0].os}
               </a>
-              <a className="cta-other" href={`${import.meta.env.BASE_URL}#download`}>Other systems and versions</a>
+              <a className="cta-other" href={`${import.meta.env.BASE_URL}download`}>Other systems and versions</a>
             </div>
           </aside>
         </div>

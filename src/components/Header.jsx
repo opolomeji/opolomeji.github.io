@@ -6,21 +6,21 @@ export default function Header({ current = 'home' }) {
   return (
     <header className="site-header">
       <div className="wrap nav">
-        <a href={current === 'home' ? '#top' : base} className="brand" aria-label="Ọpọlọ Méjì home">
+        <a href={base} className="brand" aria-label="Ọpọlọ Méjì home">
           <img src={logo} alt="Ọpọlọ Méjì" height="34" />
         </a>
         <nav>
-          <a href={`${base}#features`}>Features</a>
+          <a href={`${base}features`}>Features</a>
           <a
-            href={`${base}language-transcribe/`}
+            href={`${base}language-transcribe`}
             className="nav-doc"
             aria-current={current === 'language-transcribe' ? 'page' : undefined}
           >
             <span className="nav-long">Language </span>Transcribe
           </a>
-          <a href={`${base}#name`}>About</a>
-          <a href={`${base}#download`}>Download</a>
-          <a href={`${base}#download`} className="btn btn-primary btn-small">Get Ọpọlọ Méjì</a>
+          <a href={`${base}name`}>About</a>
+          <a href={`${base}download`}>Download</a>
+          <a href={`${base}download`} className="btn btn-primary btn-small">Get Ọpọlọ Méjì</a>
         </nav>
       </div>
     </header>

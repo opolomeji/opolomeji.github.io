@@ -12,8 +12,11 @@ npm run build    # production build in dist/
 
 - `src/config.js`: version, release date, download URLs, CLI install command. Downloads point at the latest release of [opolomeji/opolomeji](https://github.com/opolomeji/opolomeji/releases).
 - `public/install.sh`: the script behind `curl -fsSL https://opolomeji.github.io/install.sh | sh`. It installs from the same releases.
-- `src/main.js`: the only JavaScript visitors download (about 1 kB). It picks their OS for the download button, marks "Your system" and runs the Copy button.
-- `src/pages/LanguageTranscribe.jsx`: the Language Transcribe guide at `/language-transcribe/` (programming in Yoruba, Hausa, Igbo, Chinese or Russian). Its word list (`src/data/transcribe-words.js`) and examples (`src/data/transcribe-examples.js`) come from the IDE's transcriber; see the comments at the top of each file. `/typescript/` redirects to it.
+- `src/main.js`: the only JavaScript visitors download. It picks their OS for the download button, marks "Your system", runs the Copy button and starts the router.
+- `src/routes.js`: the site's URLs. `/`, `/features`, `/name` and `/download` are the home page at each section, each with its own title and description; `/language-transcribe` is its own page; old URLs that 404.html sends on.
+- `src/router.js`: moves between those URLs without reloading (see "Routes" below).
+- `src/pages/LanguageTranscribe.jsx`: the Language Transcribe guide at `/language-transcribe` (programming in Yoruba, Hausa, Igbo, Chinese or Russian). Its word list (`src/data/transcribe-words.js`) and examples (`src/data/transcribe-examples.js`) come from the IDE's transcriber; see the comments at the top of each file. The old `/language-transcribe/` and `/typescript/` URLs are sent on to it.
+- `src/pages/NotFound.jsx`: the page GitHub Pages shows for a missing URL (`404.html`).
 - `src/components/`: page sections (Header, Hero, EditorPreview, Features, Name, Download, Footer).
 - `src/styles.css`: brand colours are CSS variables at the top (Òru, Òru Indigo, Ọsàn, Omi, Ẹfun).
 - `public/`: favicons, web manifest and Open Graph image copied from the brand kit.
@@ -21,13 +24,19 @@ npm run build    # production build in dist/
 
 ## How the page is built
 
-The components are React, but React never reaches the browser. `npm run build` renders them to static HTML (`src/entry-server.jsx`, then `scripts/prerender.js`), inlines the CSS and `src/main.js` into each page, and preloads the main font. The whole page arrives in one ~11 kB gzipped request; fonts follow, and only the subsets the text uses are fetched. `npm run dev` renders the same way.
+The components are React, but React never reaches the browser. `npm run build` renders them to static HTML (`src/entry-server.jsx`, then `scripts/prerender.js`), inlines the CSS and `src/main.js` into each page, and preloads the main font. The whole page arrives in one ~15 kB gzipped request; fonts follow, and only the subsets the text uses are fetched. `npm run dev` renders the same way.
+
+### Routes
+
+Every URL is a real HTML file, so a reload, a link opened in a new tab or a search engine gets the whole page. GitHub Pages serves `features.html` at `/features`. `scripts/prerender.js` writes `features.html`, `name.html` and `download.html` as copies of the home page with their own title, description and canonical URL, and the router scrolls to the section when one opens.
+
+In the browser, `src/router.js` handles clicks on the site's own links like a single-page app. A section of the page already shown scrolls into view and the address changes. Another page is fetched (as soon as the pointer is on its link) and swapped in, with no reload. Back and forward work, and while the home page scrolls the address and the nav follow the section in view. Links to `#ids` within a page (the Language Transcribe contents) are left to the browser.
 
 ### Adding a page
 
-Each page is an HTML file whose `<div id="root">` holds `<!--app:NAME-->`, like `language-transcribe/index.html`. Add the file to `build.rollupOptions.input` in `vite.config.js` and its component to `pages` in `src/entry-server.jsx`.
+Each page is an HTML file whose `<div id="root" data-page="NAME">` holds `<!--app:NAME-->`, like `language-transcribe.html`. Add the file to `build.rollupOptions.input` in `vite.config.js`, its component to `pages` in `src/entry-server.jsx`, and its path to `pages` in `src/routes.js`. A new home section needs only an entry in `sections` in `src/routes.js` and its `id` on the section's element.
 
-Because the page is static, components can't use state or effects (`useState`, `useEffect`, event handlers): put any behaviour in `src/main.js` and mark the elements it needs with `data-` attributes.
+Because the page is static, components can't use state or effects (`useState`, `useEffect`, event handlers): put any behaviour in `src/main.js` (its `setup` runs again on each page the router swaps in) and mark the elements it needs with `data-` attributes.
 
 ## Releases
 
