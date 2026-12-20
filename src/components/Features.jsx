@@ -15,22 +15,22 @@ const features = [
   {
     title: 'Multiple AI agents, in real time',
     Icon: AgentsIcon,
-    body: 'Run several agents side by side: one writes, one reviews, one writes the tests. They work alongside you as you type, and you can see what each one is doing at every moment.',
+    body: 'Get a whole team on your code. One agent writes, another reviews, a third writes the tests, all working next to you as you type. You can see what each one is doing at any moment.',
   },
   {
     title: 'Plug in your local model',
     Icon: LocalModelIcon,
-    body: 'Connect a model running on your own machine straight to the editor. No cloud account, no API key, and your code never leaves your computer.',
+    body: 'Use an AI that runs on your own computer. No cloud account, no API key, no bill, and your code never leaves your machine.',
   },
   {
     title: 'Lock and protect your IDE',
     Icon: ProtectIcon,
-    body: 'Every change an agent makes is logged, so you can see who did what and roll it back. Guard rails keep agents away from secrets and files you mark as off-limits.',
+    body: 'Let agents work without worrying. Every change they make is recorded, so you can see who did what and undo it. Your secrets and the files you mark off-limits stay out of reach.',
   },
   {
     title: 'Understand every line',
     Icon: ExplainIcon,
-    body: 'Ask about any line an agent adds and get a plain-language explanation of what it does and why it’s there. You stay the one who knows the code.',
+    body: 'Never ship code you don’t understand. Ask about any line an agent writes and get a plain explanation of what it does and why. You stay in charge of your code.',
   },
   {
     title: 'Second Brain, your task tracker',
@@ -40,27 +40,27 @@ const features = [
   {
     title: 'Light and fast, built in Rust',
     Icon: FastIcon,
-    body: 'Written from the ground up in Rust. It opens instantly, stays smooth in huge projects, and uses a fraction of the memory of Electron-based editors.',
+    body: 'No waiting, no lag. Built from scratch in Rust, it opens instantly, stays smooth in huge projects and uses a fraction of the memory of Electron-based editors.',
   },
   {
     title: 'Code in Yoruba, a major dialect in West Africa',
     Icon: YorubaIcon,
-    body: 'Full support for projects written in the Yoruba language, with correct tone marks and sub-dots in names, strings and comments, everywhere from the editor to search.',
+    body: 'Write your code in Yoruba. Tone marks and sub-dots show up correctly in names, strings and comments, everywhere from the editor to search.',
   },
   {
     title: 'Scheduled commits and pushes',
     Icon: ScheduleIcon,
-    body: 'Choose the times when commits and pushes are allowed. Agents can keep working outside those hours, but their changes wait for the next window, so nothing lands in your repository when you aren’t around to review it.',
+    body: 'Nothing lands while you’re away. Choose the hours when commits and pushes are allowed. Agents can keep working, but their changes wait until you’re back to review them.',
   },
   {
     title: 'Git, built in',
     Icon: GitIcon,
-    body: 'Stage, commit, push, pull and fetch, switch branches, merge, rebase and cherry-pick from the Source Control pane. When one stops on conflicts, continue, skip or abort it, and undo or redo the last commit, merge, rebase, cherry-pick or pull.',
+    body: 'Everything you do in git, without leaving the editor. Commit, push, pull, switch branches, merge and rebase in a few clicks. Stuck on a conflict? Continue, skip or abort, and undo your last step.',
   },
   {
     title: 'Several accounts, signed in at once',
     Icon: AccountsIcon,
-    body: 'Sign in to GitHub in the browser, or to any git host with a personal access token, and stay signed in to as many accounts as you need. Source Control lists each one, and each signs out on its own.',
+    body: 'Work and personal accounts, side by side. Sign in to GitHub or any git host and stay signed in to as many accounts as you need. Sign each one out on its own.',
   },
 ];
 
