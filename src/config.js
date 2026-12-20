@@ -5,7 +5,7 @@ export const release = {
   date: '20 December 2026',
   // Whether the release above includes Language Transcribe. While false, the
   // Language Transcribe page says it arrives in the next release.
-  hasLanguageTranscribe: false,
+  hasLanguageTranscribe: true,
   changelogUrl: 'https://github.com/opolomeji/opolomeji/releases/latest',
 };
 
