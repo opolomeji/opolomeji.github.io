@@ -4,17 +4,25 @@
 export const release = {
   version: '1.0.0',
   date: '18 December 2026',
-  changelogUrl: '#changelog',
+  changelogUrl: 'https://github.com/Artesian-Lab/alcatrace-ide/releases/latest',
 };
 
-const base = 'https://github.com/opolomeji/opolomeji/releases/latest/download';
+// Release files come from github.com/Artesian-Lab/alcatrace-ide. Each release
+// must attach files with exactly these names. public/install.sh downloads the
+// opolomeji-<os>-<arch>.tar.gz ones.
+const repo = 'https://github.com/Artesian-Lab/alcatrace-ide';
+const base = `${repo}/releases/latest/download`;
 
 export const downloads = [
   {
     id: 'mac',
     os: 'macOS',
     note: 'macOS 12 or later · Apple silicon and Intel',
-    links: [{ label: 'Universal (.dmg)', href: `${base}/OpoloMeji-mac-universal.dmg` }],
+    links: [
+      { label: 'Universal (.dmg)', href: `${base}/OpoloMeji-mac-universal.dmg` },
+      { label: 'Apple silicon (.tar.gz)', href: `${base}/opolomeji-macos-arm64.tar.gz` },
+      { label: 'Intel (.tar.gz)', href: `${base}/opolomeji-macos-x64.tar.gz` },
+    ],
   },
   {
     id: 'windows',
@@ -32,7 +40,8 @@ export const downloads = [
     links: [
       { label: '.deb', href: `${base}/opolomeji_amd64.deb` },
       { label: '.rpm', href: `${base}/opolomeji.x86_64.rpm` },
-      { label: '.tar.gz', href: `${base}/opolomeji-linux-x64.tar.gz` },
+      { label: 'x64 .tar.gz', href: `${base}/opolomeji-linux-x64.tar.gz` },
+      { label: 'arm64 .tar.gz', href: `${base}/opolomeji-linux-arm64.tar.gz` },
     ],
   },
 ];

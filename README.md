@@ -10,7 +10,24 @@ npm run build    # production build in dist/
 
 ## Where to edit
 
-- `src/config.js`: version, release date, download URLs, CLI install command. **The download links are placeholders**: point them at your real release files.
+- `src/config.js`: version, release date, download URLs, CLI install command. Downloads point at the latest release of [Artesian-Lab/alcatrace-ide](https://github.com/Artesian-Lab/alcatrace-ide/releases).
+- `public/install.sh`: the script behind `curl -fsSL https://opolomeji.github.io/install.sh | sh`. It installs from the same releases.
+
+## Release files the site expects
+
+Each `alcatrace-ide` release must attach files with these exact names, or the matching link returns a 404:
+
+| File | Used by |
+|---|---|
+| `opolomeji-macos-arm64.tar.gz`, `opolomeji-macos-x64.tar.gz` | install.sh, macOS links |
+| `opolomeji-linux-x64.tar.gz`, `opolomeji-linux-arm64.tar.gz` | install.sh, Linux links |
+| `OpoloMeji-mac-universal.dmg` | macOS link |
+| `OpoloMeji-setup-x64.exe`, `OpoloMeji-win-x64.zip` | Windows links |
+| `opolomeji_amd64.deb`, `opolomeji.x86_64.rpm` | Linux links |
+
+Each `.tar.gz` holds the executables at its top level (or inside one folder). On macOS it may also hold a `.app` bundle, which install.sh copies to `/Applications`. If a `<file>.sha256` is attached too, install.sh checks it.
+
+While `alcatrace-ide` is private, these downloads only work for people with access to it. install.sh then falls back to the GitHub CLI (`gh auth login`).
 - `src/components/`: page sections (Header, Hero, EditorPreview, Features, Name, Download, Footer).
 - `src/styles.css`: brand colours are CSS variables at the top (Òru, Òru Indigo, Ọsàn, Omi, Ẹfun).
 - `public/`: favicons, web manifest and Open Graph image copied from the brand kit.
