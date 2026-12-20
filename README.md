@@ -10,31 +10,29 @@ npm run build    # production build in dist/
 
 ## Where to edit
 
-- `src/config.js`: version, release date, download URLs, CLI install command. Downloads point at the latest release of [Artesian-Lab/alcatrace-ide](https://github.com/Artesian-Lab/alcatrace-ide/releases).
+- `src/config.js`: version, release date, download URLs, CLI install command. Downloads point at the latest release of [opolomeji/opolomeji](https://github.com/opolomeji/opolomeji/releases).
 - `public/install.sh`: the script behind `curl -fsSL https://opolomeji.github.io/install.sh | sh`. It installs from the same releases.
-
-## Release files the site expects
-
-Each `alcatrace-ide` release must attach files with these exact names, or the matching link returns a 404:
-
-| File | Used by |
-|---|---|
-| `opolomeji-macos-arm64.tar.gz`, `opolomeji-macos-x64.tar.gz` | install.sh, macOS links |
-| `opolomeji-linux-x64.tar.gz`, `opolomeji-linux-arm64.tar.gz` | install.sh, Linux links |
-| `OpoloMeji-mac-universal.dmg` | macOS link |
-| `OpoloMeji-setup-x64.exe`, `OpoloMeji-win-x64.zip` | Windows links |
-| `opolomeji_amd64.deb`, `opolomeji.x86_64.rpm` | Linux links |
-
-Each `.tar.gz` holds the executables at its top level (or inside one folder). On macOS it may also hold a `.app` bundle, which install.sh copies to `/Applications`. If a `<file>.sha256` is attached too, install.sh checks it.
-
-While `alcatrace-ide` is private, these downloads only work for people with access to it. install.sh then falls back to the GitHub CLI (`gh auth login`).
 - `src/components/`: page sections (Header, Hero, EditorPreview, Features, Name, Download, Footer).
 - `src/styles.css`: brand colours are CSS variables at the top (Òru, Òru Indigo, Ọsàn, Omi, Ẹfun).
 - `public/`: favicons, web manifest and Open Graph image copied from the brand kit.
 
+## Releases
+
+Releases are built by the **Release** workflow in the private source repo, [Artesian-Lab/alcatrace-ide](https://github.com/Artesian-Lab/alcatrace-ide) (`.github/workflows/release.yml`). Pushing a tag like `v0.1.0` there builds `golem-ide` and publishes these files to the public repo [opolomeji/opolomeji](https://github.com/opolomeji/opolomeji/releases):
+
+| File | Contents | Used by |
+|---|---|---|
+| `opolomeji-macos-arm64.tar.gz`, `opolomeji-macos-x64.tar.gz` | `Ọpọlọ Méjì.app` | install.sh, macOS links |
+| `opolomeji-linux-x64.tar.gz`, `opolomeji-linux-arm64.tar.gz` | `golem-ide` | install.sh, Linux links |
+| `OpoloMeji-win-x64.zip` | `golem-ide.exe` | Windows link |
+
+Each file has a matching `.sha256`, which install.sh checks. On macOS, install.sh copies the app to `/Applications` and adds a `golem-ide` command that opens it. If you rename a file, change it in the workflow, `src/config.js` and `public/install.sh` together.
+
+Update `release.version` and `release.date` in `src/config.js` when you cut a release.
+
 ## Deploying to GitHub Pages
 
-`.github/workflows/deploy.yml` builds the site and publishes it on every push to `main` (or when you run it by hand from the Actions tab). It works out the URL from the repository name:
+`.github/workflows/deploy.yml` builds the site and publishes it on every push to `main` (or when you run it by hand from the Actions tab). Without a custom domain, the URL follows the repository name:
 
 | Repository | Site URL |
 |---|---|

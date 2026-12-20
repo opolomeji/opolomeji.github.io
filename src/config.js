@@ -1,16 +1,15 @@
 // Site content you'll want to edit: version, release date and download links.
-// Replace the placeholder URLs with your real release files.
 
 export const release = {
   version: '1.0.0',
   date: '18 December 2026',
-  changelogUrl: 'https://github.com/Artesian-Lab/alcatrace-ide/releases/latest',
+  changelogUrl: 'https://github.com/opolomeji/opolomeji/releases/latest',
 };
 
-// Release files come from github.com/Artesian-Lab/alcatrace-ide. Each release
-// must attach files with exactly these names. public/install.sh downloads the
-// opolomeji-<os>-<arch>.tar.gz ones.
-const repo = 'https://github.com/Artesian-Lab/alcatrace-ide';
+// Release files are published to github.com/opolomeji/opolomeji by the Release
+// workflow in Artesian-Lab/alcatrace-ide, with exactly these names.
+// public/install.sh downloads the opolomeji-<os>-<arch>.tar.gz ones.
+const repo = 'https://github.com/opolomeji/opolomeji';
 const base = `${repo}/releases/latest/download`;
 
 export const downloads = [
@@ -19,7 +18,6 @@ export const downloads = [
     os: 'macOS',
     note: 'macOS 12 or later · Apple silicon and Intel',
     links: [
-      { label: 'Universal (.dmg)', href: `${base}/OpoloMeji-mac-universal.dmg` },
       { label: 'Apple silicon (.tar.gz)', href: `${base}/opolomeji-macos-arm64.tar.gz` },
       { label: 'Intel (.tar.gz)', href: `${base}/opolomeji-macos-x64.tar.gz` },
     ],
@@ -29,17 +27,14 @@ export const downloads = [
     os: 'Windows',
     note: 'Windows 10 or later · 64-bit',
     links: [
-      { label: 'Installer (.exe)', href: `${base}/OpoloMeji-setup-x64.exe` },
-      { label: 'Portable (.zip)', href: `${base}/OpoloMeji-win-x64.zip` },
+      { label: 'x64 (.zip)', href: `${base}/OpoloMeji-win-x64.zip` },
     ],
   },
   {
     id: 'linux',
     os: 'Linux',
-    note: 'x64 and arm64',
+    note: 'x64 and arm64 · glibc 2.35 or later',
     links: [
-      { label: '.deb', href: `${base}/opolomeji_amd64.deb` },
-      { label: '.rpm', href: `${base}/opolomeji.x86_64.rpm` },
       { label: 'x64 .tar.gz', href: `${base}/opolomeji-linux-x64.tar.gz` },
       { label: 'arm64 .tar.gz', href: `${base}/opolomeji-linux-arm64.tar.gz` },
     ],

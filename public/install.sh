@@ -4,11 +4,12 @@
 #   curl -fsSL https://opolomeji.github.io/install.sh | sh
 #
 # Downloads the release archive for this machine from
-# https://github.com/Artesian-Lab/alcatrace-ide/releases and installs it.
+# https://github.com/opolomeji/opolomeji/releases and installs it.
 #
 # Release archives must be named opolomeji-<os>-<arch>.tar.gz, where <os> is
 # macos or linux and <arch> is x64 or arm64. Each archive holds, at its top
-# level, the app's executables and, on macOS, optionally a .app bundle. If a
+# level, the app's executables or, on macOS, a .app bundle. For each .app,
+# a command that opens it is put in the bin directory. If a
 # file named <archive>.sha256 is attached to the release, it is checked.
 #
 # Settings (environment variables):
@@ -23,7 +24,7 @@
 
 set -eu
 
-REPO="Artesian-Lab/alcatrace-ide"
+REPO="opolomeji/opolomeji"
 APP_NAME="Ọpọlọ Méjì"
 
 say() { printf '%s\n' "$*"; }
@@ -141,6 +142,18 @@ if [ "$os" = macos ]; then
     xattr -dr com.apple.quarantine "$app_dir/$name" 2>/dev/null || :
     installed="${installed}  ${app_dir}/${name}
 "
+    # A small command per executable in the bundle. Not a symlink: the app
+    # must start from inside its bundle so the Dock shows its name.
+    for exe in "$app_dir/$name"/Contents/MacOS/*; do
+      [ -f "$exe" ] && [ -x "$exe" ] || continue
+      bin_dir="${OPOLOMEJI_BIN_DIR:-$HOME/.local/bin}"
+      mkdir -p "$bin_dir"
+      cmd="$bin_dir/$(basename "$exe")"
+      printf '#!/bin/sh\nexec "%s" "$@"\n' "$exe" > "$cmd"
+      chmod +x "$cmd"
+      installed="${installed}  ${cmd}
+"
+    done
   done
 fi
 
