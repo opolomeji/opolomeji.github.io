@@ -11,6 +11,7 @@ export const release = {
 
 // Release files are published to github.com/opolomeji/opolomeji by the Release
 // workflow in Artesian-Lab/alcatrace-ide, with exactly these names.
+// The macOS links are the .pkg installers, which put the app in /Applications.
 // public/install.sh downloads the opolomeji-<os>-<arch>.tar.gz ones.
 const repo = 'https://github.com/opolomeji/opolomeji';
 const base = `${repo}/releases/latest/download`;
@@ -21,8 +22,8 @@ export const downloads = [
     os: 'macOS',
     note: 'macOS 12 or later · Apple silicon and Intel',
     links: [
-      { label: 'Apple silicon (.tar.gz)', href: `${base}/opolomeji-macos-arm64.tar.gz` },
-      { label: 'Intel (.tar.gz)', href: `${base}/opolomeji-macos-x64.tar.gz` },
+      { label: 'Apple silicon (.pkg)', href: `${base}/opolomeji-macos-arm64.pkg` },
+      { label: 'Intel (.pkg)', href: `${base}/opolomeji-macos-x64.pkg` },
     ],
   },
   {

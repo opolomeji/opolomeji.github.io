@@ -44,7 +44,8 @@ Releases are built by the **Release** workflow in the private source repo, [Arte
 
 | File | Contents | Used by |
 |---|---|---|
-| `opolomeji-macos-arm64.tar.gz`, `opolomeji-macos-x64.tar.gz` | `Ọpọlọ Méjì.app` | install.sh, macOS links |
+| `opolomeji-macos-arm64.pkg`, `opolomeji-macos-x64.pkg` | Installer that puts `Ọpọlọ Méjì.app` in `/Applications` | macOS links |
+| `opolomeji-macos-arm64.tar.gz`, `opolomeji-macos-x64.tar.gz` | `Ọpọlọ Méjì.app` | install.sh |
 | `opolomeji-linux-x64.tar.gz`, `opolomeji-linux-arm64.tar.gz` | `opolo-meji` | install.sh, Linux links |
 | `OpoloMeji-win-x64.zip` | `opolo-meji.exe` | Windows link |
 
